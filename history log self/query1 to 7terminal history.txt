@@ -1,0 +1,372 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Loading personal and system profiles took 2784ms.
+(base) PS W:\Projects\ADBMS> psql -U postgres -c "CREATE DATABASE adbms_nhtsa;"
+Password for user postgres:
+
+CREATE DATABASE
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\01_create_staging.sql
+Password for user postgres:
+
+CREATE SCHEMA
+psql:sql/01_create_staging.sql:9: NOTICE:  table "cmpl_raw" does not exist, skipping
+DROP TABLE
+psql:sql/01_create_staging.sql:10: NOTICE:  table "rcl_raw" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\02_load_raw.sql
+Password for user postgres:
+
+psql: error: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\02_load_raw.sql
+Password for user postgres:
+
+psql:sql/02_load_raw.sql:7: ERROR:  unterminated CSV quoted field
+CONTEXT:  COPY cmpl_raw, line 2277124: "2006678 11601178        Chrysler (FCA US, LLC)  RAM     2500    2018    N      20240624 N       0       0       UNKNOWN OR OTHER        Pomfret Cent..."
+COPY 249324
+INSERT 0 1
+INSERT 0 1
+ log_id | stage |  table_name  | row_count |          note          |         logged_at
+--------+-------+--------------+-----------+------------------------+----------------------------
+      1 | raw   | stg.cmpl_raw |         0 | FLAT_CMPL.txt          | 2026-12-13 13:49:44.799386
+      2 | raw   | stg.rcl_raw  |    249324 | FLAT_RCL_POST_2010.txt | 2026-12-13 13:50:11.16861
+(2 rows)
+
+
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\02_load_raw.sql
+Password for user postgres:
+
+TRUNCATE TABLE
+TRUNCATE TABLE
+COPY 2277123
+COPY 249324
+INSERT 0 1
+INSERT 0 1
+ log_id | stage |  table_name  | row_count |          note          |         logged_at
+--------+-------+--------------+-----------+------------------------+----------------------------
+      1 | raw   | stg.cmpl_raw |   2277123 | FLAT_CMPL.txt          | 2026-12-13 13:54:12.846794
+      2 | raw   | stg.rcl_raw  |    249324 | FLAT_RCL_POST_2010.txt | 2026-12-13 13:54:40.151373
+(2 rows)
+
+
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\03_split_staging.sql
+Password for user postgres:
+
+psql:sql/03_split_staging.sql:6: NOTICE:  table "cmpl" does not exist, skipping
+DROP TABLE
+SELECT 2277123
+psql:sql/03_split_staging.sql:24: NOTICE:  table "rcl" does not exist, skipping
+DROP TABLE
+SELECT 249324
+INSERT 0 1
+INSERT 0 1
+ log_id |  stage  |  table_name  | row_count |          note          |         logged_at
+--------+---------+--------------+-----------+------------------------+----------------------------
+      1 | raw     | stg.cmpl_raw |   2277123 | FLAT_CMPL.txt          | 2026-12-13 13:54:12.846794
+      2 | raw     | stg.rcl_raw  |    249324 | FLAT_RCL_POST_2010.txt | 2026-12-13 13:54:40.151373
+      3 | staging | stg.cmpl     |   2277123 | split into 51 fields   | 2026-12-13 14:08:24.29412
+      4 | staging | stg.rcl      |    249324 | split into 29 fields   | 2026-12-13 14:08:56.574719
+(4 rows)
+
+
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\04_profile_checks.sql
+Password for user postgres:
+
+ n_fields |  rows
+----------+---------
+       51 | 2277123
+(1 row)
+
+
+ n_fields |  rows
+----------+--------
+       29 | 249324
+(1 row)
+
+
+ total_rows | distinct_cmplid | first_received | last_received
+------------+-----------------+----------------+---------------
+    2277123 |         2277123 | 19950101       | 20261210
+(1 row)
+
+
+   col    | pct_blank
+----------+-----------
+ maketxt  |      0.00
+ yeartxt  |      0.00
+ state    |      0.00
+ faildate |      4.84
+ compdesc |      0.01
+(5 rows)
+
+
+ total_rows | distinct_campaigns | first_report | last_report
+------------+--------------------+--------------+-------------
+     249324 |              15483 | 20100101     | 20261210
+(1 row)
+
+
+  maketxt  | count
+-----------+--------
+ FORD      | 389371
+ CHEVROLET | 254952
+ DODGE     | 155122
+ TOYOTA    | 142025
+ HONDA     | 129521
+ JEEP      | 126574
+ NISSAN    |  98582
+ HYUNDAI   |  79704
+ CHRYSLER  |  67891
+ GMC       |  66196
+(10 rows)
+
+
+    maketxt    | count
+---------------+-------
+ MERCEDES-BENZ | 45442
+ FORD          | 11870
+ HONDA         |  9818
+ FORTUNE       |  9730
+ PRINX         |  9591
+ TOYOTA        |  9577
+ LEXUS         |  5756
+ BMW           |  4159
+ FCCC          |  3837
+ PREVOST       |  3723
+(10 rows)
+
+
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\05_create_schema.sql
+Password for user postgres:
+
+CREATE SCHEMA
+SET
+psql:sql/05_create_schema.sql:22: NOTICE:  table "recall_affected" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "recall_campaign" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "complaint_child_seat" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "complaint_tire" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "complaint_narrative" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "complaint" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "component" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "vehicle_model" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "make" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "manufacturer" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "us_state" does not exist, skipping
+psql:sql/05_create_schema.sql:22: NOTICE:  table "cmpl_source" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 15
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+(base) PS W:\Projects\ADBMS> gc "Add normalised schema DDL (nhtsa schema)"
+gc : Cannot find path 'W:\Projects\ADBMS\Add normalised schema DDL (nhtsa schema)' because it does not exist.
+At line:1 char:1
++ gc "Add normalised schema DDL (nhtsa schema)"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (W:\Projects\ADB... (nhtsa schema):String) [Get-Content], ItemNotFoundEx
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\04b_quality_checks.sql
+Password for user postgres:
+
+                   issue                    |  rows
+--------------------------------------------+--------
+ recall: rcdate not YYYYMMDD                |      0
+ recall: begin mfg after end mfg            |    234
+ recall: duplicate full rows                | 133179
+ ldate not YYYYMMDD                         |      0
+ cmplid not numeric                         |      0
+ deaths not numeric                         |      0
+ injured not numeric                        |      0
+ model year not 4 digits                    |     24
+ state not 2 uppercase letters              |   5257
+ model year outside 1950..2027 (excl 9999)  |      5
+ miles > 500000                             |   2754
+ miles not numeric                          |      6
+ faildate after received date               |    585
+ faildate blank                             | 110144
+ model year 9999 (unknown)                  |  82814
+ miles = 0 (was blank before 2021)          |  13789
+ impossible calendar date (faildate)        |      0
+ faildate not YYYYMMDD (non-blank)          |      0
+ cmpl_type not in lookup                    |     46
+ faildate before 1950 or year not plausible |   5823
+(20 rows)
+
+
+(base) PS W:\Projects\ADBMS> save "Add data quality checks"
+save : The term 'save' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ save "Add data quality checks"
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (save:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+(base) PS W:\Projects\ADBMS> function save($msg) { git add -A; git commit -m $msg }
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\06_etl.sql
+Password for user postgres:
+
+Timing is on.
+SET
+Time: 0.173 ms
+CREATE FUNCTION
+Time: 31.517 ms
+CREATE FUNCTION
+Time: 2.028 ms
+CREATE FUNCTION
+Time: 0.896 ms
+CREATE FUNCTION
+Time: 0.391 ms
+CREATE FUNCTION
+Time: 0.342 ms
+CREATE FUNCTION
+Time: 0.327 ms
+CREATE FUNCTION
+Time: 0.407 ms
+CREATE FUNCTION
+Time: 0.476 ms
+CREATE TABLE
+Time: 42.110 ms
+TRUNCATE TABLE
+Time: 43.752 ms
+DELETE 0
+Time: 5.402 ms
+psql:sql/06_etl.sql:70: NOTICE:  table "cmpl_clean" does not exist, skipping
+DROP TABLE
+Time: 5.940 ms
+SELECT 2277123
+Time: 207301.115 ms (03:27.301)
+psql:sql/06_etl.sql:119: NOTICE:  table "rcl_clean" does not exist, skipping
+DROP TABLE
+Time: 2.068 ms
+SELECT 249324
+Time: 17046.574 ms (00:17.047)
+INSERT 0 2925
+Time: 10288.556 ms (00:10.289)
+INSERT 0 3084
+Time: 5020.776 ms (00:05.021)
+INSERT 0 67200
+Time: 3163.817 ms (00:03.164)
+INSERT 0 76
+Time: 1027.468 ms (00:01.027)
+INSERT 0 914
+Time: 1504.794 ms (00:01.505)
+UPDATE 860
+Time: 15.697 ms
+INSERT 0 2277123
+Time: 157973.746 ms (02:37.974)
+INSERT 0 2277084
+Time: 116910.291 ms (01:56.910)
+INSERT 0 41763
+Time: 2693.002 ms (00:02.693)
+INSERT 0 15476
+Time: 1742.209 ms (00:01.742)
+INSERT 0 15483
+Time: 9178.119 ms (00:09.178)
+INSERT 0 116216
+Time: 8946.283 ms (00:08.946)
+INSERT 0 17
+Time: 148958.814 ms (02:28.959)
+INSERT 0 1
+Time: 282.314 ms
+INSERT 0 1
+Time: 6.478 ms
+INSERT 0 1
+Time: 11.817 ms
+               entity               | raw_rows | staging_rows | final_rows | rejected
+------------------------------------+----------+--------------+------------+----------
+ complaints                         |  2277123 |      2277123 |    2277123 |        0
+ recall rows -> recall_affected     |   249324 |       249324 |     116216 |   133108
+ recall campaigns (distinct campno) |          |        15483 |      15483 |
+(3 rows)
+
+
+Time: 4033.046 ms (00:04.033)
+  entity   |                                   problem                                   | rows_affected
+-----------+-----------------------------------------------------------------------------+---------------
+ complaint | Model year is the placeholder 9999 (unknown)                                |         82814
+ complaint | Model year malformed or outside 1950-2027 (excluding 9999)                  |            29
+ complaint | Incident date blank                                                         |        110144
+ complaint | Incident date before 1950 (placeholder-like)                                |          5743
+ complaint | Incident date after the date NHTSA received the complaint                   |           579
+ complaint | Mileage zero (blank values became 0 after the May 2021 NHTSA system change) |         13789
+ complaint | Mileage above 500,000 (outlier / typo)                                      |          2754
+ complaint | Mileage not numeric                                                         |             6
+ complaint | State code not a 2-letter code                                              |          5257
+ complaint | Complaint source code not in the documented list                            |            46
+ complaint | Inconsistent spelling/case of make names                                    |             1
+ complaint | Inconsistent spelling/case of model names                                   |             9
+ complaint | Inconsistent spelling/case of manufacturer names                            |             0
+ complaint | Complaint has no valid received date                                        |             0
+ recall    | Manufacturing begin date after end date                                     |           228
+ recall    | Exact duplicate campaign/vehicle/component rows                             |        133108
+ recall    | Model year 9999 or invalid                                                  |         24703
+(17 rows)
+
+
+Time: 0.502 ms
+          t          |  count
+---------------------+---------
+ make                |    3084
+ vehicle_model       |   67200
+ manufacturer        |    2925
+ component           |     914
+ us_state            |      76
+ complaint_tire      |   41763
+ complaint_narrative | 2277084
+(7 rows)
+
+
+Time: 15261.870 ms (00:15.262)
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -c "SELECT consumer_state, count(*) FROM nhtsa.complaint GROUP BY 1 ORDER BY 2 ASC LIMIT 25;"
+Password for user postgres:
+
+ consumer_state | count
+----------------+-------
+ RA             |     1
+ AB             |     1
+ PO             |     1
+ DL             |     1
+ DA             |     2
+ EN             |     2
+ NB             |     3
+ NF             |     3
+ CN             |     5
+ ON             |     7
+ KA             |    18
+ MP             |    48
+ AS             |    56
+ MH             |    57
+ NN             |    65
+ AA             |   115
+ AP             |   140
+ PW             |   164
+ GU             |   352
+ FM             |   415
+ CD             |   463
+ VI             |   548
+ AE             |   864
+ UN             |  1543
+ WY             |  3072
+(25 rows)
+
+
+(base) PS W:\Projects\ADBMS> psql -U postgres -d adbms_nhtsa -f sql\07_advanced_queries.sql > results_07.txt
+Password for user postgres:
+
+(base) PS W:\Projects\ADBMS>

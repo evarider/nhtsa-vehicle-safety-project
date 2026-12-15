@@ -1,0 +1,91 @@
+Administrator@Abduls-Notebook MINGW64 ~ (master)
+$ cd /w/Projects/ADBMS
+(base)
+Administrator@Abduls-Notebook MINGW64 /w/Projects/ADBMS (main)
+$ git add -A && git commit -m "Add schema DDL, quality checks and ETL scripts"
+warning: in the working copy of 'sql/04b_quality_checks.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sql/06_etl.sql', LF will be replaced by CRLF the next time Git touches it
+[main 361c06a] Add schema DDL, quality checks and ETL scripts
+ 2 files changed, 337 insertions(+)
+ create mode 100644 sql/04b_quality_checks.sql
+ create mode 100644 sql/06_etl.sql
+(base)
+Administrator@Abduls-Notebook MINGW64 /w/Projects/ADBMS (main)
+$ git ls-files sql
+sql/01_create_staging.sql
+sql/02_load_raw.sql
+sql/03_split_staging.sql
+sql/04_profile_checks.sql
+sql/04b_quality_checks.sql
+sql/05_create_schema.sql
+sql/06_etl.sql
+(base)
+Administrator@Abduls-Notebook MINGW64 /w/Projects/ADBMS (main)
+$ git add -A && git commit -m "Add advanced queries and views"
+warning: in the working copy of 'sql/07_advanced_queries.sql', LF will be replaced by CRLF the next time Git touches it
+[main 26a5470] Add advanced queries and views
+ 2 files changed, 133 insertions(+)
+ create mode 100644 results_07.txt
+ create mode 100644 sql/07_advanced_queries.sql
+(base)
+Administrator@Abduls-Notebook MINGW64 /w/Projects/ADBMS (main)
+$ 
+
+
+
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Loading personal and system profiles took 2857ms.
+(base) PS W:\Projects\ADBMS> git init
+Reinitialized existing Git repository in W:/Projects/ADBMS/.git/
+(base) PS W:\Projects\ADBMS> git branch -M main
+(base) PS W:\Projects\ADBMS> git config user.name "Abdul Rahman"
+(base) PS W:\Projects\ADBMS> git config user.email "abdupaji66966@gmail.com"
+(base) PS W:\Projects\ADBMS> Set-Content .gitignore "raw/`n*.zip"
+Set-Content : Access to the path 'W:\Projects\ADBMS\.gitignore' is denied.
+At line:1 char:1
++ Set-Content .gitignore "raw/`n*.zip"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Set-Content], UnauthorizedAccessException
+    + FullyQualifiedErrorId : System.UnauthorizedAccessException,Microsoft.PowerShell.Commands.SetContentCommand
+
+(base) PS W:\Projects\ADBMS> Set-Content .gitignore "raw/`n*.zip"
+(base) PS W:\Projects\ADBMS> git add .
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'RCL.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sql/01_create_staging.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sql/02_load_raw.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sql/03_split_staging.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sql/04_profile_checks.sql', LF will be replaced by CRLF the next time Git touches it
+(base) PS W:\Projects\ADBMS> git status --short
+A  .gitignore
+A  CMPL.txt
+A  RCL.txt
+A  sql/01_create_staging.sql
+A  sql/02_load_raw.sql
+A  sql/03_split_staging.sql
+A  sql/04_profile_checks.sql
+(base) PS W:\Projects\ADBMS> git log --oneline
+fatal: your current branch 'main' does not have any commits yet
+(base) PS W:\Projects\ADBMS> git commit -m "Add staging scripts: create, load raw, split, profile"
+[main (root-commit) 698868e] Add staging scripts: create, load raw, split, profile
+ 7 files changed, 333 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 CMPL.txt
+ create mode 100644 RCL.txt
+ create mode 100644 sql/01_create_staging.sql
+ create mode 100644 sql/02_load_raw.sql
+ create mode 100644 sql/03_split_staging.sql
+ create mode 100644 sql/04_profile_checks.sql
+(base) PS W:\Projects\ADBMS> git add -A
+(base) PS W:\Projects\ADBMS> git commit -m "Add profiling results and checks"
+On branch main
+nothing to commit, working tree clean
+(base) PS W:\Projects\ADBMS> function save($msg) { git add -A; git commit -m $msg }
+(base) PS W:\Projects\ADBMS> save "Add normalised schema DDL (nhtsa schema)"
+warning: in the working copy of 'sql/05_create_schema.sql', LF will be replaced by CRLF the next time Git touches it
+[main e252d48] Add normalised schema DDL (nhtsa schema)
+ 1 file changed, 156 insertions(+)
+ create mode 100644 sql/05_create_schema.sql
+(base) PS W:\Projects\ADBMS>
