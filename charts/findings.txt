@@ -1,0 +1,137 @@
+=== 01_complaints_per_year.png: Q: how has reporting volume changed since 1995?
+ year  complaints
+ 1995       34097
+ 1996       34346
+ 1997       33794
+ 1998       34085
+ 1999       56800
+ 2000       74763
+ 2001       64171
+ 2002       55972
+ 2003       59814
+ 2004       66629
+ 2005       53316
+ 2006       40336
+ 2007       43515
+ 2008       50433
+ 2009       48570
+
+=== 02_top_makes.png: Q: which brands appear most in complaints?
+     make  complaints
+     FORD      389371
+CHEVROLET      254952
+    DODGE      155122
+   TOYOTA      142025
+    HONDA      129521
+     JEEP      126574
+   NISSAN       98582
+  HYUNDAI       79704
+ CHRYSLER       67891
+      GMC       66196
+
+=== 03_top_systems.png: Q: which vehicle systems fail most?
+                   system  complaints pct_fire  deaths
+        ELECTRICAL SYSTEM      253778     7.46     461
+              POWER TRAIN      222271     0.84     432
+                   ENGINE      174461     4.14     145
+                 AIR BAGS      157431     0.69    1110
+                 STEERING      145936     0.83     434
+ENGINE AND ENGINE COOLING      121775     5.73     341
+         UNKNOWN OR OTHER      121061     2.37     370
+SERVICE BRAKES, HYDRAULIC      107451     1.08     313
+                STRUCTURE      105409     1.40     317
+               SUSPENSION       90755     0.44     253
+
+=== 07_fire_rate_by_system.png: Q: which systems are most associated with fires?
+                   system  complaints pct_fire  deaths
+        ELECTRICAL SYSTEM      253778     7.46     461
+ENGINE AND ENGINE COOLING      121775     5.73     341
+                    SEATS       29178     5.33     117
+    FUEL SYSTEM, GASOLINE       56458     4.52     262
+                   ENGINE      174461     4.14     145
+                EQUIPMENT       33225     3.46     452
+       FUEL SYSTEM, OTHER        5936     2.56      13
+    VEHICLE SPEED CONTROL       86015     2.51     704
+         UNKNOWN OR OTHER      121061     2.37     370
+   FUEL/PROPULSION SYSTEM       64171     2.27      68
+
+=== 04_monthly_trend.png: Q: what does the recent trend look like?
+     month     n            moving_avg
+2025-01-01  9440 8193.6666666666666667
+2025-02-01  8338 8208.5833333333333333
+2025-03-01  8992 8290.8333333333333333
+2025-04-01  8783 8318.6666666666666667
+2025-05-01  8685 8384.2500000000000000
+2025-06-01  9051 8479.0833333333333333
+2025-07-01 10586 8652.5000000000000000
+2025-08-01  9683 8726.4166666666666667
+2025-09-01  9535 8875.7500000000000000
+2025-10-01  9540 8982.8333333333333333
+2025-11-01  7974 9043.9166666666666667
+2025-12-01  9154 9146.7500000000000000
+2026-01-01  9959 9190.0000000000000000
+2026-02-01  9657 9299.9166666666666667
+2026-03-01 10839 9453.8333333333333333
+
+=== 05_data_quality.png: Q: how complete is the data?
+                field       pct
+    unknown_component  0.006543
+        unknown_state  0.351672
+   unknown_model_year  3.638056
+missing_incident_date  5.118388
+      unknown_mileage 51.000363
+
+=== 06_top_states.png: Q: where are complaints filed from?
+state  complaints
+   CA      260476
+   TX      165212
+   FL      164441
+   NY      126355
+   PA       99598
+   OH       96009
+   MI       87980
+   IL       81891
+   GA       79458
+   VA       75989
+   NJ       72247
+   NC       71657
+   MD       60768
+   MA       55575
+   AZ       46354
+
+=== 08_complaints_vs_recalls.png: Q: are heavily complained-about vehicles recalled?
+             vehicle  complaints  recall_campaigns
+    UNKNOWN UNKNOWN        12357                 0
+    FORD FUSION 2010        7038                13
+FIRESTONE FIRESTONE         5225                 0
+     FORD FOCUS 2000        5152                 1
+     FORD FOCUS 2012        4991                 8
+  FORD WINDSTAR 1995        4799                 0
+ HYUNDAI SONATA 2011        4639                14
+  FORD EXPLORER 2002        4100                 0
+     FORD F-150 2013        3991                 3
+  JEEP CHEROKEE 2014        3983                13
+       RAM 2500 2018        3867                10
+    FORD ESCAPE 2013        3695                18
+   TOYOTA CAMRY 2007        3677                 7
+    FORD FUSION 2011        3671                 9
+     FORD FOCUS 2014        3639                12
+
+=== 09_severity_by_year.png: Q: how severe are reported incidents over time?
+ year  deaths  injured
+ 1995     176     3816
+ 1996     162     3660
+ 1997     135     2818
+ 1998     128     2690
+ 1999     196     3667
+ 2000     597     6281
+ 2001     343     5498
+ 2002     275     4477
+ 2003     696     4201
+ 2004     209     4808
+ 2005     572     4772
+ 2006     453     3507
+ 2007     110     3263
+ 2008     137     3577
+ 2009     707     3323
+
