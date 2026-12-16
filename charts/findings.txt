@@ -31,28 +31,28 @@ CHEVROLET      254952
 
 === 03_top_systems.png: Q: which vehicle systems fail most?
                    system  complaints pct_fire  deaths
-        ELECTRICAL SYSTEM      253778     7.46     461
-              POWER TRAIN      222271     0.84     432
-                   ENGINE      174461     4.14     145
-                 AIR BAGS      157431     0.69    1110
-                 STEERING      145936     0.83     434
-ENGINE AND ENGINE COOLING      121775     5.73     341
-         UNKNOWN OR OTHER      121061     2.37     370
-SERVICE BRAKES, HYDRAULIC      107451     1.08     313
+        ELECTRICAL SYSTEM      253778     7.46     362
+              POWER TRAIN      222271     0.84     238
+                   ENGINE      174461     4.14     105
+                 AIR BAGS      157431     0.69     966
+                 STEERING      145936     0.83     389
+ENGINE AND ENGINE COOLING      121775     5.73     246
+         UNKNOWN OR OTHER      121061     2.37     320
+SERVICE BRAKES, HYDRAULIC      107451     1.08     214
                 STRUCTURE      105409     1.40     317
-               SUSPENSION       90755     0.44     253
+               SUSPENSION       90755     0.44     208
 
 === 07_fire_rate_by_system.png: Q: which systems are most associated with fires?
                    system  complaints pct_fire  deaths
-        ELECTRICAL SYSTEM      253778     7.46     461
-ENGINE AND ENGINE COOLING      121775     5.73     341
+        ELECTRICAL SYSTEM      253778     7.46     362
+ENGINE AND ENGINE COOLING      121775     5.73     246
                     SEATS       29178     5.33     117
-    FUEL SYSTEM, GASOLINE       56458     4.52     262
-                   ENGINE      174461     4.14     145
-                EQUIPMENT       33225     3.46     452
+    FUEL SYSTEM, GASOLINE       56458     4.52     163
+                   ENGINE      174461     4.14     105
+                EQUIPMENT       33225     3.46     166
        FUEL SYSTEM, OTHER        5936     2.56      13
-    VEHICLE SPEED CONTROL       86015     2.51     704
-         UNKNOWN OR OTHER      121061     2.37     370
+    VEHICLE SPEED CONTROL       86015     2.51     456
+         UNKNOWN OR OTHER      121061     2.37     320
    FUEL/PROPULSION SYSTEM       64171     2.27      68
 
 === 04_monthly_trend.png: Q: what does the recent trend look like?
@@ -120,18 +120,18 @@ FIRESTONE FIRESTONE         5225                 0
 === 09_severity_by_year.png: Q: how severe are reported incidents over time?
  year  deaths  injured
  1995     176     3816
- 1996     162     3660
- 1997     135     2818
+ 1996     162     3564
+ 1997     135     2719
  1998     128     2690
- 1999     196     3667
+ 1999     196     3469
  2000     597     6281
- 2001     343     5498
+ 2001     343     4904
  2002     275     4477
  2003     696     4201
  2004     209     4808
- 2005     572     4772
- 2006     453     3507
- 2007     110     3263
+ 2005     283     4574
+ 2006     167     3309
+ 2007     110     2966
  2008     137     3577
- 2009     707     3323
+ 2009     113     2531
 

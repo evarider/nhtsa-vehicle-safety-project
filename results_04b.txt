@@ -1,0 +1,24 @@
+                   issue                    |  rows  
+--------------------------------------------+--------
+ recall: rcdate not YYYYMMDD                |      0
+ recall: begin mfg after end mfg            |    234
+ recall: duplicate full rows                | 133179
+ ldate not YYYYMMDD                         |      0
+ cmplid not numeric                         |      0
+ deaths not numeric                         |      0
+ injured not numeric                        |      0
+ model year not 4 digits                    |     24
+ state not 2 uppercase letters              |   5257
+ model year outside 1950..2027 (excl 9999)  |      5
+ miles > 500000                             |   2754
+ miles not numeric                          |      6
+ faildate after received date               |    585
+ faildate blank                             | 110144
+ model year 9999 (unknown)                  |  82814
+ miles = 0 (was blank before 2021)          |  13789
+ impossible calendar date (faildate)        |      0
+ faildate not YYYYMMDD (non-blank)          |      0
+ cmpl_type not in lookup                    |     46
+ faildate before 1950 or year not plausible |   5823
+(20 rows)
+

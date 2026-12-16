@@ -1,0 +1,57 @@
+ n_fields |  rows   
+----------+---------
+       51 | 2277123
+(1 row)
+
+ n_fields |  rows  
+----------+--------
+       29 | 249324
+(1 row)
+
+ total_rows | distinct_cmplid | first_received | last_received 
+------------+-----------------+----------------+---------------
+    2277123 |         2277123 | 19950101       | 20261210
+(1 row)
+
+   col    | pct_blank 
+----------+-----------
+ maketxt  |      0.00
+ yeartxt  |      0.00
+ state    |      0.00
+ faildate |      4.84
+ compdesc |      0.01
+(5 rows)
+
+ total_rows | distinct_campaigns | first_report | last_report 
+------------+--------------------+--------------+-------------
+     249324 |              15483 | 20100101     | 20261210
+(1 row)
+
+  maketxt  | count  
+-----------+--------
+ FORD      | 389371
+ CHEVROLET | 254952
+ DODGE     | 155122
+ TOYOTA    | 142025
+ HONDA     | 129521
+ JEEP      | 126574
+ NISSAN    |  98582
+ HYUNDAI   |  79704
+ CHRYSLER  |  67891
+ GMC       |  66196
+(10 rows)
+
+    maketxt    | count 
+---------------+-------
+ MERCEDES-BENZ | 45442
+ FORD          | 11870
+ HONDA         |  9818
+ FORTUNE       |  9730
+ PRINX         |  9591
+ TOYOTA        |  9577
+ LEXUS         |  5756
+ BMW           |  4159
+ FCCC          |  3837
+ PREVOST       |  3723
+(10 rows)
+

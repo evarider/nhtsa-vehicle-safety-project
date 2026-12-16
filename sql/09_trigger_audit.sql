@@ -34,7 +34,7 @@ BEFORE INSERT OR UPDATE ON complaint
 FOR EACH ROW EXECUTE FUNCTION fn_complaint_validate();
 
 CREATE OR REPLACE FUNCTION fn_complaint_audit() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql SET search_path = nhtsa, public AS $$   -- pinned: works from any session
 BEGIN
   IF TG_OP = 'UPDATE' THEN
     IF to_jsonb(OLD) IS DISTINCT FROM to_jsonb(NEW) THEN
