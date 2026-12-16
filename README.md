@@ -1,7 +1,7 @@
 # NHTSA Vehicle Complaints and Recalls: Advanced DBMS Semester Project
 
 Advanced Database Management Systems, Complex Computing Problem (Dataset 5, Section A).
-Team: Abdurrahman (4458), Vadud Bangash (4551), Ali Raza (4560). Individual contributions: see Appendix B in the report.
+Team: Abdulrahman (4458), Vadud Bangash (4551), Ali Raza (4560). Individual contributions: see Appendix B in the report.
 
 We load two public NHTSA files into PostgreSQL, clean them with documented SQL rules, normalise them to about 3NF,
 link complaints to recalls through make + model + model year, and analyse them with advanced SQL, indexing,
